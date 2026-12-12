@@ -131,6 +131,19 @@
   transition: opacity var(--modulo-text-duration) ease, transform 0.15s ease;
 }
 
+/* Dois ou mais botões lado a lado (ex.: Síntese + Acessar Módulo) */
+.module__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.module__actions .module__cta {
+  margin: 0;
+}
+
 .module__cta:focus-visible {
   outline: 2px solid var(--navy-700);
   outline-offset: 2px;
