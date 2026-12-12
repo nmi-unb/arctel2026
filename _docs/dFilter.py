@@ -25,6 +25,9 @@ CONFIG_SOURCE: dict = {
         "aviso.html",
         "package.json",
         "package-lock.json",
+        "Instrução para a IA do Notion.md",
+        "Instrução para a IA do Notion.pdf",
+        "alternativas-entrega-cliente.md",
     ],
     "visible_files": ["index.html"],
 }
