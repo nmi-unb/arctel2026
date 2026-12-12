@@ -17,7 +17,12 @@
         ]
       },
       "materials": {
-        "professor": null,
+        "professor": [
+          {
+            "title": "Síntese do Módulo 11",
+            "url": "https://drive.google.com/file/d/1IfmQrTKKElNFts7u5dvotSCBRBUOojoY/view?usp=sharing"
+          }
+        ],
         "replacementCourses": [
           {
             "title": "Atividade",

@@ -131,6 +131,58 @@
   transition: opacity var(--modulo-text-duration) ease, transform 0.15s ease;
 }
 
+/* Dois ou mais botões lado a lado (ex.: Síntese + Acessar Módulo) */
+.module__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.module__actions .module__cta {
+  margin: 0;
+}
+
+/* Selo de novidade: bolinha com "!" no canto superior direito do botão,
+   alternando suavemente de cor. Fica sobre a borda, sem cobrir o texto. */
+.btn--novo {
+  position: relative;
+}
+
+.btn--novo::after {
+  content: "!";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--color-white);
+  box-sizing: content-box;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-white);
+  background-color: #f5a623;
+  pointer-events: none;
+  animation: selo-novo-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes selo-novo-pulse {
+  0%, 100% { background-color: #f5a623; }
+  50% { background-color: #e8505b; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--novo::after {
+    animation: none;
+  }
+}
+
 .module__cta:focus-visible {
   outline: 2px solid var(--navy-700);
   outline-offset: 2px;

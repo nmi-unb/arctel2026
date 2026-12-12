@@ -4,10 +4,17 @@ import { eventos } from "../data/calendario.js";
 const OPEN_DURATION_MS = 50;
 const REVEAL_DELAY_MS = 10;
 
+const MODULO_EM_DESTAQUE = "modulo-11";
+
 /* Módulo que começa aberto: o da próxima aula (a em andamento conta até
    terminar). Passado o último encontro, abre "Avaliação", onde estão os
    prazos que restam. */
 function idDoModuloInicial(now) {
+  // Destaque manual: quando definido, esse módulo abre primeiro (ex.: síntese
+  // recém-publicada de um módulo já encerrado). Use null para voltar ao
+  // comportamento automático abaixo.
+  if (MODULO_EM_DESTAQUE) return MODULO_EM_DESTAQUE;
+
   const proxima = eventos
     .slice()
     .sort((a, b) => a.data.localeCompare(b.data) || a.inicio.localeCompare(b.inicio))
